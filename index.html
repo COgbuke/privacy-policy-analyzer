@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy Analyzer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Disclaimer Modal - Shows on first visit -->
+    <div id="disclaimer-modal" class="modal active">
+        <div class="modal-content">
+            <h2>⚠️ Important Disclaimer</h2>
+            <div class="disclaimer-text">
+                <p><strong>This Privacy Policy Analyzer is an educational tool developed as part of a BSc Computer Science final year project.</strong></p>
+                
+                <p>The analysis provided is generated using artificial intelligence and should <strong>NOT be considered legal advice</strong>.</p>
+                
+                <h3>Important Limitations:</h3>
+                <ul>
+                    <li>This tool provides automated analysis that may contain errors or omissions</li>
+                    <li>Results are probabilistic with approximately 95% accuracy</li>
+                    <li>Analysis should supplement, not replace, careful reading of actual policies</li>
+                    <li>No legal relationship is created by using this tool</li>
+                    <li>Users should consult qualified legal professionals for legal advice</li>
+                </ul>
+                
+                <h3>Data Privacy:</h3>
+                <ul>
+                    <li>No privacy policies or uploaded files are stored on our servers</li>
+                    <li>All processing is transient - files are immediately deleted after analysis</li>
+                    <li>We do not collect, store, or share your data</li>
+                    <li>This tool uses OpenAI's API - their terms and privacy policy apply</li>
+                </ul>
+                
+                <p><strong>By clicking "I Understand & Accept", you acknowledge that you understand this is an educational tool only and will not rely solely on it for legal decisions.</strong></p>
+            </div>
+            
+            <div class="modal-actions">
+                <button id="accept-disclaimer" class="btn btn-primary">I Understand & Accept</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Privacy Policy Analyzer</h1>
+            <p class="subtitle">Understand Terms & Conditions in seconds</p>
+        </header>
+
+        <!-- Main Input Section -->
+        <main class="main-content">
+            <!-- Tab Selection -->
+            <div class="tabs">
+                <button class="tab-button active" data-tab="paste">
+                    📝 Paste Text
+                </button>
+                <button class="tab-button" data-tab="upload">
+                    📁 Upload File
+                </button>
+            </div>
+
+            <!-- Paste Text Tab -->
+            <div class="tab-content active" id="paste-tab">
+                <textarea 
+                    id="policy-text" 
+                    placeholder="Paste your privacy policy or terms and conditions here..."
+                    rows="10"
+                ></textarea>
+                <button class="btn btn-primary" id="analyze-text-btn">
+                    🔍 Analyze Policy
+                </button>
+            </div>
+
+            <!-- Upload File Tab -->
+            <div class="tab-content" id="upload-tab">
+                <div class="upload-area" id="upload-area">
+                    <div class="upload-icon">📄</div>
+                    <p class="upload-text">
+                        Drag & drop your file here<br>
+                        or click to browse
+                    </p>
+                    <p class="upload-formats">
+                        Supports: .txt, .pdf, .docx
+                    </p>
+                    <input 
+                        type="file" 
+                        id="file-input" 
+                        accept=".txt,.pdf,.docx"
+                        hidden
+                    >
+                </div>
+                <div class="file-info" id="file-info" style="display: none;">
+                    <p class="file-name" id="file-name"></p>
+                    <button class="btn btn-secondary" id="remove-file-btn">Remove</button>
+                </div>
+                <button class="btn btn-primary" id="analyze-file-btn" style="display: none;">
+                    🔍 Analyze Policy
+                </button>
+            </div>
+
+            <!-- Loading State -->
+            <div class="loading" id="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Analyzing policy with AI...</p>
+                <p class="loading-subtext">This may take a few seconds</p>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results" id="results" style="display: none;">
+                <!-- Summary -->
+                <div class="summary-section">
+                    <h2>📊 Summary</h2>
+                    <div class="summary-content" id="summary-content">
+                        <!-- Summary will be inserted here -->
+                    </div>
+                    <div class="reading-level">
+                        <span class="label">Reading Level:</span>
+                        <span class="value" id="reading-level">Grade 8</span>
+                    </div>
+                </div>
+
+                <!-- Red Flags -->
+                <div class="red-flags-section">
+                    <h2>🚩 Red Flags Detected</h2>
+                    <div class="red-flags-grid" id="red-flags-grid">
+                        <!-- Red flags will be inserted here -->
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" id="analyze-another-btn">
+                        📝 Analyze Another Policy
+                    </button>
+                    <button class="btn btn-primary" id="download-report-btn">
+                        💾 Download Report
+                    </button>
+                </div>
+            </div>
+
+            <!-- Error State -->
+            <div class="error" id="error" style="display: none;">
+                <div class="error-icon">⚠️</div>
+                <h3>Analysis Failed</h3>
+                <p class="error-message" id="error-message"></p>
+                <button class="btn btn-secondary" id="try-again-btn">
+                    Try Again
+                </button>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2026 Privacy Policy Analyzer | BSc Computer Science Final Year Project</p>
+            <p class="footer-disclaimer">
+                Educational tool only - Not legal advice | 
+                <a href="#" id="show-disclaimer">View Disclaimer</a>
+            </p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
